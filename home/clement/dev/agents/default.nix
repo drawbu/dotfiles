@@ -56,7 +56,9 @@ in
       [
         llm.agent-browser
         extra.depsrc
-        llm.herdr-core
+        (llm.herdr-core.overrideAttrs (prev: {
+          patches = (prev.patches or [ ]) ++ [ ./hc-inherit-env.patch ];
+        }))
 
         llm.amp
         llm.pi

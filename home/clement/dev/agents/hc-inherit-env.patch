@@ -1,0 +1,49 @@
+diff --git a/crates/herdr-core/src/api/run.rs b/crates/herdr-core/src/api/run.rs
+index 12e4c18..0f45e03 100644
+--- a/crates/herdr-core/src/api/run.rs
++++ b/crates/herdr-core/src/api/run.rs
+@@ -165,7 +165,8 @@ pub(super) async fn start(
+         let terminal = st.reg.terminals.get_mut(&id).expect("just created");
+         terminal.scope = Some(scope);
+         terminal.resume = resume;
+-        terminal.restart_env = p.env;
++        // Saved to disk, and may hold the caller's secrets: only for recovery.
++        terminal.restart_env = if p.keep { p.env } else { BTreeMap::new() };
+         terminal.holder = Some(instance);
+         let (tx, rx) = tokio::sync::oneshot::channel();
+         st.pending.insert(id, tx);
+diff --git a/crates/herdr-core/src/cli.rs b/crates/herdr-core/src/cli.rs
+index d071ee4..88758c0 100644
+--- a/crates/herdr-core/src/cli.rs
++++ b/crates/herdr-core/src/cli.rs
+@@ -411,6 +411,9 @@ fn run(cmd: Option<Cmd>, json: bool, asked: bool) -> Result<Option<Out>, RpcErro
+             if let Some(line) = shell_line(&p.argv) {
+                 (p.line, p.argv) = (Some(line), Vec::new());
+             }
++            if p.on.is_none() {
++                p.env = env_from_here();
++            }
+             p.wait = !p.bg;
+             p.die_with_parent = !p.outlive_parent; // what an older core reads
+             let r = call("terminal.run", to(&p))?;
+@@ -673,6 +676,20 @@ fn from_here(cwd: Option<String>) -> Option<String> {
+     }
+ }
+ 
++/// The environment we run in, without what describes our own terminal or the
++/// Claude Code session calling us: a nested `claude` would take that session
++/// for its parent and save no transcript. Skips values that are not UTF-8.
++fn env_from_here() -> std::collections::BTreeMap<String, String> {
++    let ours = |key: &str| {
++        ["CLAUDECODE", "CLAUDE_PID", "COLORTERM"].contains(&key)
++            || ["CLAUDE_CODE_", "HC_", "TERM"].iter().any(|prefix| key.starts_with(prefix))
++    };
++    std::env::vars_os()
++        .filter_map(|(key, value)| Some((key.into_string().ok()?, value.into_string().ok()?)))
++        .filter(|(key, _)| !ours(key))
++        .collect()
++}
++
+ /// Who is asking: this hc terminal, else the shell or script that ran us.
+ fn caller() -> String {
+     client::terminal_id().unwrap_or_else(|| format!("ppid:{}", crate::platform::parent_pid()))
