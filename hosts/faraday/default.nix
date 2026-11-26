@@ -78,6 +78,7 @@ in
           contents.user = { inherit (work) email signingKey; };
         }
       ];
+      programs.git.ignores = [ "application-local.properties" ];
 
       programs.jujutsu.settings.colors."author ${work.email}" = "yellow";
       programs.jujutsu.settings."--scope" = [

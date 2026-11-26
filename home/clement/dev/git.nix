@@ -4,40 +4,6 @@
   pkgs,
   ...
 }:
-let
-  globalgitignore = pkgs.writeText "globalgitignore" ''
-    # Config
-    .vscode
-    .idea
-    .claude
-    .codex
-
-    # Cache & env
-    __pycache__
-    .?venv
-    .DS_Store
-    .env
-    .direnv
-    .envrc
-    .cache
-    .bin
-    compile_commands.json
-    .jj
-    node_modules
-    target
-
-    ## Executables files
-    *.out
-
-    ## Nix
-    result
-    result-*
-
-    ## for my stuff
-    /local
-    /notes.md
-  '';
-in
 {
   programs.git = {
     enable = true;
@@ -56,7 +22,6 @@ in
         name = "Clément";
       };
       init.defaultBranch = "main";
-      core.excludesFile = toString globalgitignore;
       push = {
         autoSetupRemote = true;
         followTags = true;
@@ -92,6 +57,38 @@ in
       };
       alias.l = "log --oneline --decorate --graph";
     };
+    ignores = [
+      # Config
+      ".vscode"
+      ".idea"
+      ".claude"
+      ".codex"
+
+      # Cache & env
+      "__pycache__"
+      ".?venv"
+      ".DS_Store"
+      ".env"
+      ".direnv"
+      ".envrc"
+      ".cache"
+      ".bin"
+      "compile_commands.json"
+      ".jj"
+      "node_modules"
+      "target"
+
+      ## Executables files
+      "*.out"
+
+      ## Nix
+      "result"
+      "result-*"
+
+      ## for my stuff
+      "local"
+      "notes.md"
+    ];
   };
 
   programs.lazygit = {
