@@ -39,9 +39,9 @@
   home = {
     username = "clement";
     homeDirectory =
-      if pkgs.stdenv.isLinux then
+      if pkgs.stdenv.hostPlatform.isLinux then
         "/home/${config.home.username}"
-      else if pkgs.stdenv.isDarwin then
+      else if pkgs.stdenv.hostPlatform.isDarwin then
         "/Users/${config.home.username}"
       else
         throw "mmmh no home directory";
@@ -68,7 +68,7 @@
       genact
       dust
       dig
-      unstable.zmx
+      zmx
     ];
   };
 

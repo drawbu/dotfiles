@@ -2,6 +2,7 @@
   stdenv,
   lib,
   writeShellScript,
+  writeText,
   addDriverRunpath,
   autoPatchelfHook,
   makeWrapper,
@@ -28,15 +29,16 @@
   xdg-utils,
   libxscrnsaver,
   commandLineArgs ? [ ],
+  initialPreferences ? { },
   liberation_ttf,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "helium-browser-bin";
-  version = "0.21.3.1";
+  version = "0.23.1.1";
 
   src = fetchzip {
     url = "https://github.com/imputnet/helium-linux/releases/download/${finalAttrs.version}/helium-${finalAttrs.version}-x86_64_linux.tar.xz";
-    hash = "sha256-qROKTb/A0NKdeGWo7ilJUqHmC+k1HXnYyNKHCkRmQ9Q=";
+    hash = "sha256-su2QQE53r+c9Ba9lj4UC+o15gN281MnRdmVk9orKTjI=";
   };
 
   inherit commandLineArgs;
@@ -152,6 +154,9 @@ stdenv.mkDerivation (finalAttrs: {
       "properties": {}
     }
     EOF
+
+    install -Dm644 ${writeText "initial_preferences" (builtins.toJSON initialPreferences)} \
+      "${finalAttrs.heliumRoot}/initial_preferences"
 
     install -Dm644 "${finalAttrs.heliumRoot}/helium.desktop" "$out/share/applications/helium.desktop"
     sed -i \

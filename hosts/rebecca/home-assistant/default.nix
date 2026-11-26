@@ -34,16 +34,12 @@
       history = { };
       recorder = { };
       logbook = { };
-      http = {
-        use_x_forwarded_for = true;
-        trusted_proxies = [ "127.0.0.1" ];
-      };
     };
   };
 
   services.caddy.virtualHosts."home-assistant.drawbu.dev" = {
     extraConfig = ''
-      reverse_proxy 127.0.0.1:${toString config.services.home-assistant.config.http.server_port}
+      reverse_proxy 127.0.0.1:8123
       import cloudflare
     '';
   };

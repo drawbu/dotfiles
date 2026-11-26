@@ -8,7 +8,7 @@
   options.mod = {
     profiles = {
       desktop.enable = lib.mkEnableOption "desktop workstation profile" // {
-        default = pkgs.stdenv.isDarwin;
+        default = pkgs.stdenv.hostPlatform.isDarwin;
       };
       gaming.enable = lib.mkEnableOption "gaming profile";
     };
@@ -28,7 +28,7 @@
       signer = lib.mkOption {
         type = lib.types.str;
         default =
-          if pkgs.stdenv.isDarwin then
+          if pkgs.stdenv.hostPlatform.isDarwin then
             "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
           else
             "op-ssh-sign";
@@ -38,7 +38,7 @@
       agent = lib.mkOption {
         type = lib.types.str;
         default =
-          if pkgs.stdenv.isDarwin then
+          if pkgs.stdenv.hostPlatform.isDarwin then
             "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
           else
             "~/.1password/agent.sock";

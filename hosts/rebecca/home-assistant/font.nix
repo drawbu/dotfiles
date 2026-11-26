@@ -49,7 +49,7 @@ let
         mkdir $out
         cp ${loader} $out/font.js
         ${lib.concatMapStrings (style: ''
-          pyftsubset ${pkgs.ioskeley-mono.normal}/share/fonts/truetype/IoskeleyMono-${style}.ttf \
+          pyftsubset ${pkgs.ioskeley-mono.standard}/share/fonts/truetype/IoskeleyMono-${style}.ttf \
             --unicodes=${unicodes} --layout-features='*' --flavor=woff2 \
             --output-file=$out/${style}.woff2
         '') (lib.attrNames weights)}

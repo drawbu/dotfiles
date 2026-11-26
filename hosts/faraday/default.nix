@@ -56,11 +56,12 @@ in
       home.stateVersion = osConfig.system.stateVersion;
 
       home.packages = with pkgs; [
-        (lib.hiPrio nodejs_22)
-        kcat
+        (lib.hiPrio nodejs_26)
+        # libserdes does not build against glibc 2.44.
+        previous.kcat
         dbeaver-bin
         # unstable.bruno
-        unstable.bruno-cli
+        bruno-cli
         wsl-open
         xdg-utils
       ];

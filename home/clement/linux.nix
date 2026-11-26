@@ -31,7 +31,7 @@
       # (unstable.orca-slicer.overrideAttrs (old: {
       #   buildInputs = lib.remove pkgs.unstable.gcc-unwrapped old.buildInputs;
       # }))
-      (unstable.bambu-studio.override {
+      (bambu-studio.override {
         withNvidiaGLWorkaround = lib.elem "nvidia" osConfig.services.xserver.videoDrivers;
       })
       appimage-run
@@ -41,13 +41,13 @@
       resources
       filezilla
       figma-agent
-      hexchat
       gnome-disk-utility
       rpi-imager
-      gcr
+      gcr_3
       loupe
       freecad
       cine
+      vinegar
 
       librepods
       awww
@@ -56,6 +56,12 @@
   };
 
   xdg = {
+    configFile."vinegar/config.toml".source = (pkgs.formats.toml { }).generate "vinegar.toml" {
+      studio = {
+        env.DISPLAY = "";
+        renderer = "D3D11";
+      };
+    };
     systemDirs.data = [
       "${config.home.homeDirectory}/.local/share/flatpak/exports/share"
       "/var/lib/flatpak/exports/share"
@@ -68,7 +74,7 @@
           onepassword-silent = pkgs.runCommand "1password-silent-autostart" { } ''
             mkdir -p $out/share/applications
             sed 's|^Exec=1password |Exec=1password --silent |' \
-              ${osConfig.programs._1password-gui.package}/share/applications/1password.desktop \
+              ${osConfig.programs._1password-gui.package}/share/applications/com.onepassword.OnePassword.desktop \
               > $out/share/applications/1password.desktop
           '';
         in
@@ -94,6 +100,11 @@
     vicinae = {
       enable = true;
       systemd.enable = true;
+      mutableSettings = true;
+      settings.theme = {
+        dark.name = "vicinae-dark";
+        light.name = "vicinae-light";
+      };
     };
     swaylock = {
       enable = true;

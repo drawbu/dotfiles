@@ -3,12 +3,20 @@
   pkgs,
   ...
 }:
+let
+  skills = {
+    riven-triage = ./skills/riven-triage;
+  };
+in
 {
   imports = [
     ./claude.nix
     ./mcp.nix
     ./opencode.nix
   ];
+
+  programs.claude-code.skills = skills;
+  programs.opencode.skills = skills;
 
   programs.jujutsu.settings."--scope" = [
     {

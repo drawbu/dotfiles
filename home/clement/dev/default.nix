@@ -91,7 +91,6 @@
           ps: with ps; [
             requests
             pytest
-            black
             pillow
           ]
         ))
@@ -139,7 +138,7 @@
         tokei
         nix-output-monitor
         lucky-commit
-        postgresql_17
+        postgresql_19
         uiua
         jless
         hydra-check
@@ -191,7 +190,7 @@
         cloudflared
         unstable.wrangler
       ]
-      ++ lib.optionals pkgs.stdenv.isLinux [
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         # linux-manual
         valgrind
         gdb

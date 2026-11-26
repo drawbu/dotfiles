@@ -45,6 +45,11 @@ in
       hash = "sha256-WIeh383/KlTNtH7wFlZW5zXmDVDmGCplXxKXjS8N0S0=";
     })
     (fetchFontShare {
+      name = "clash-display";
+      file = "DK2FOA46SRWJ5HXWWU5TK4N4CMHYD236/FPEAXZZSH5L2K5MTJFRIWD2MC32IJMN3/THOOS4VOCKT7H2XEB27NQDYM2NYS4AAR";
+      hash = "sha256-wcAvJ16IY8+k09Ra7UgDJ3qugZfcykc5aaVzwahO3ZI=";
+    })
+    (fetchFontShare {
       name = "supreme";
       file = "DLQ4UJISF7NR5UWCRH7SSBZSGVFYEQVB/ECAFP4IWEYQWGLRGLDAA4D47EQQC2YFW/WC57ME7FJIJNRKIFOCKR52F2X2KO67EO";
       hash = "sha256-idJvzeum3+hzFl+3HIDPO3/K64p4hyuwEfBQ4muwvqk=";
@@ -59,7 +64,7 @@ in
     jetbrains-mono
     commit-mono
     nerd-fonts.symbols-only
-    ioskeley-mono.normal
+    ioskeley-mono.standard
     liberation_ttf
     mplus-outline-fonts.githubRelease
     ubuntu-classic

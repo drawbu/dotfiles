@@ -15,12 +15,12 @@
     [
       chiri
       discord
-      (if stdenv.isDarwin then libreoffice-bin else libreoffice-qt6-fresh)
+      (if stdenv.hostPlatform.isDarwin then libreoffice-bin else libreoffice-qt)
       libresprite
       spotify
       teams-for-linux
       thunderbird
-      (if stdenv.isDarwin then vlc-bin else vlc)
+      (if stdenv.hostPlatform.isDarwin then vlc-bin else vlc)
     ]
   );
 }

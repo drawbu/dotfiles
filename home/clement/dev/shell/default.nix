@@ -26,13 +26,13 @@
       tree = "ls --tree -a";
       zed = "zeditor";
     }
-    // lib.optionalAttrs pkgs.stdenv.isLinux {
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       open = "xdg-open";
       arch = "distrobox enter arch";
       fedora = "distrobox enter fedora";
       macos = "nix run github:matthewcroughan/NixThePlanet#macos-ventura";
     }
-    // lib.optionalAttrs pkgs.stdenv.isDarwin {
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
       x86 = "env /usr/bin/arch -x86_64 /bin/zsh --login";
       arm = "env /usr/bin/arch -arm64 /bin/zsh --login";
     };

@@ -2,7 +2,7 @@
 {
   programs.waybar = {
     enable = true;
-    package = pkgs.unstable.waybar;
+    package = pkgs.waybar;
     settings = {
       mainBar = {
         layer = "top";

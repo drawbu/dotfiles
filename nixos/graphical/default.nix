@@ -19,11 +19,6 @@
       bluetooth.enable = true;
 
       uinput.enable = true;
-
-      logitech.wireless = {
-        enable = true;
-        enableGraphical = true;
-      };
     };
 
     services = {
@@ -76,6 +71,7 @@
     };
 
     programs = {
+      solaar.enable = true;
       xwayland.enable = true;
     };
 

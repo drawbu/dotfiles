@@ -6,7 +6,7 @@
     fzf = {
       enable = true;
       enableZshIntegration = true;
-      fileWidgetCommand = "fd --type f --type d --hidden --follow --no-require-git --exclude .git --exclude .jj";
+      fileWidget.command = "fd --type f --type d --hidden --follow --no-require-git --exclude .git --exclude .jj";
     };
 
     starship = {
@@ -54,7 +54,7 @@
       history = {
         extended = true;
         share = true;
-        append = true; # TODO: New in 24.11
+        append = true;
         size = 100000; # Don't save too much in memory
         save = 100000000;
       };
@@ -87,7 +87,7 @@
       };
     }
 
-    // (lib.optionalAttrs (!pkgs.stdenv.isDarwin) {
+    // (lib.optionalAttrs (!pkgs.stdenv.hostPlatform.isDarwin) {
       loginExtra = ''
         systemctl --user import-environment PATH
       '';

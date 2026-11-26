@@ -2,16 +2,17 @@
   inputs = {
     systems.url = "github:nix-systems/default";
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs_unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs_previous.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     nixos-wsl.url = "github:nix-community/NixOS-WSL";
@@ -24,11 +25,18 @@
     hyprqtile.url = "github:drawbu/hyprqtile";
     hyprqtile.inputs.nixpkgs.follows = "nixpkgs";
 
-    jj-mesh.url = "github:baptiste0928/jj-mesh/v0.3.0";
-    jj-mesh.inputs.nixpkgs.follows = "nixpkgs";
+    jj.url = "github:jj-vcs/jj/v0.48.0";
+    jj.inputs.nixpkgs.follows = "nixpkgs";
+    jj.inputs.flake-utils.inputs.systems.follows = "systems";
+    jj.inputs.rust-overlay.follows = "jj-mesh/rust-overlay";
 
-    opnix.url = "github:brizzbuzz/opnix/v0.11.0";
+    jj-mesh.url = "github:baptiste0928/jj-mesh/v0.3.2";
+    jj-mesh.inputs.nixpkgs.follows = "nixpkgs";
+    jj-mesh.inputs.jujutsu.follows = "jj";
+
+    opnix.url = "github:brizzbuzz/opnix/v0.12.0";
     opnix.inputs.nixpkgs.follows = "nixpkgs";
+    opnix.inputs.flake-utils.follows = "jj/flake-utils";
 
     yank.url = "git+https://tangled.org/drawbu.dev/yank?ref=refs/tags/v0.1.1";
     yank.inputs.nixpkgs.follows = "nixpkgs_unstable";
@@ -40,10 +48,6 @@
 
     depsrc.url = "github:baptiste0928/depsrc/v0.1.1";
     depsrc.inputs.nixpkgs.follows = "nixpkgs_unstable";
-
-    bootvine.url = "git+https://codeberg.org/wvhulle/bootvine?ref=refs/tags/v0.1.3";
-    bootvine.inputs.nixpkgs.follows = "nixpkgs";
-    bootvine.inputs.rust-overlay.follows = "jj-mesh/rust-overlay";
   };
 
   outputs =
@@ -86,7 +90,6 @@
               mod.profiles.gaming.enable = gaming;
             }
             inputs.opnix.nixosModules.default
-            inputs.bootvine.nixosModules.default
             (
               { pkgs, ... }:
               {

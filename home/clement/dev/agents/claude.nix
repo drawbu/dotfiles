@@ -141,7 +141,4 @@ in
       };
     };
   };
-
-  home.file.".claude/skills".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.agents/skills";
 }

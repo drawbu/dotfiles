@@ -53,7 +53,7 @@ in
 
   programs.jujutsu = {
     enable = true;
-    package = pkgs.unstable.jujutsu;
+    package = pkgs.extra.jj;
     settings = {
       user = { inherit (config.programs.git.settings.user) name email; };
 

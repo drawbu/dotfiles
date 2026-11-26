@@ -20,7 +20,7 @@
     enable = true;
 
     servers.github = {
-      command = lib.getExe' pkgs.unstable.github-mcp-server "github-mcp-server";
+      command = lib.getExe' pkgs.github-mcp-server "github-mcp-server";
       args = [
         "stdio"
         "--read-only"

@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 {
   home.packages = [
-    (lib.mkIf pkgs.stdenv.isLinux (
+    (lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
       pkgs.writeShellApplication {
         name = "fixwifi";
         runtimeInputs = [ pkgs.networkmanager ];

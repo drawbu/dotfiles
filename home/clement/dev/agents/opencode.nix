@@ -5,8 +5,6 @@
   ...
 }:
 {
-  home.sessionVariables.NIXPKGS_OPENCODE_DISABLE_LEGACY_DB_WORKAROUND = 1;
-
   programs.opencode = {
     enable = true;
     package = pkgs.llm.opencode;

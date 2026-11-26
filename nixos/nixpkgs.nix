@@ -5,7 +5,7 @@
       allowUnfree = true;
       android_sdk.accept_license = true;
       permittedInsecurePackages = [
-        "ventoy-1.1.12"
+        "ventoy-1.1.18"
       ];
     };
     overlays = [
@@ -19,6 +19,7 @@
         in
         {
           unstable = import finputs.nixpkgs_unstable cfg;
+          previous = import finputs.nixpkgs_previous cfg;
           llm = finputs.llm-agents.packages.${cfg.system};
         }
       )
@@ -27,6 +28,7 @@
       (final: prev: {
         extra = {
           inherit (finputs.nix-alien.packages.${final.stdenv.hostPlatform.system}) nix-alien;
+          jj = finputs.jj.packages.${final.stdenv.hostPlatform.system}.jujutsu;
           depsrc = finputs.depsrc.packages.${final.stdenv.hostPlatform.system}.default;
         };
       })

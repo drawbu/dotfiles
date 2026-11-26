@@ -7,7 +7,7 @@
     };
 
     services.greetd.enable = true;
-    programs.regreet.enable = true;
+    services.displayManager.regreet.enable = true;
 
     services.displayManager.gdm.enable = false;
 

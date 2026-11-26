@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   package = pkgs.appimageTools.wrapType2 rec {
     pname = "paper-desktop";
@@ -35,7 +40,9 @@ let
   };
 in
 {
-  home.packages = lib.optionals config.mod.profiles.desktop.enable [ package ];
+  home.packages = lib.optionals (
+    config.mod.profiles.desktop.enable && pkgs.stdenv.hostPlatform.isLinux
+  ) [ package ];
 
   programs.mcp.servers.paper.url = "https://mcp.paper.design";
 }
