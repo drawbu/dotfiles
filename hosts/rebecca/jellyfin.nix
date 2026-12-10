@@ -6,20 +6,36 @@
 }:
 let
   library = "/mnt/library";
+  secret = config.services.onepassword-secrets.placeholder;
 in
 {
-  # multiline 1password field, consumed verbatim as an env file:
-  #   RIVEN_API_KEY, BACKEND_API_KEY  (same value, riven and its frontend)
-  #   AUTH_SECRET                     (frontend session signing)
-  #   RIVEN_DOWNLOADERS_REAL_DEBRID_API_KEY
-  #   RIVEN_DOWNLOADERS_ALL_DEBRID_API_KEY
-  #   RIVEN_UPDATERS_JELLYFIN_API_KEY
-  services.onepassword-secrets.secrets.rivenEnv = {
-    reference = "op://deploy/riven/env";
-    services = [
-      "podman-riven"
-      "podman-riven-frontend"
-    ];
+  services.onepassword-secrets = {
+    secrets = {
+      # Dashboard -> API Keys
+      jellyfinApiKey.reference = "op://deploy/jellyfin/api-key";
+      rivenApiKey.reference = "op://deploy/jellyfin/riven-api-key";
+      # frontend session signing
+      rivenAuthSecret.reference = "op://deploy/jellyfin/riven-auth-secret";
+      rivenRealDebrid.reference = "op://deploy/jellyfin/real-debrid";
+      rivenAllDebrid.reference = "op://deploy/jellyfin/all-debrid";
+    };
+
+    # shared by riven and its frontend
+    templates.rivenEnv = {
+      path = "riven.env";
+      content = ''
+        RIVEN_API_KEY=${secret.rivenApiKey}
+        BACKEND_API_KEY=${secret.rivenApiKey}
+        AUTH_SECRET=${secret.rivenAuthSecret}
+        RIVEN_DOWNLOADERS_REAL_DEBRID_API_KEY=${secret.rivenRealDebrid}
+        RIVEN_DOWNLOADERS_ALL_DEBRID_API_KEY=${secret.rivenAllDebrid}
+        RIVEN_UPDATERS_JELLYFIN_API_KEY=${secret.jellyfinApiKey}
+      '';
+      services = [
+        "podman-riven"
+        "podman-riven-frontend"
+      ];
+    };
   };
 
   users.groups.media.gid = 990;
@@ -89,7 +105,7 @@ in
         RIVEN_DOWNLOADERS_REAL_DEBRID_ENABLED = "true";
         RIVEN_DOWNLOADERS_ALL_DEBRID_ENABLED = "true";
       };
-      environmentFiles = [ config.services.onepassword-secrets.secretPaths.rivenEnv ];
+      environmentFiles = [ config.services.onepassword-secrets.templatePaths.rivenEnv ];
       volumes = [
         "/var/lib/riven/data:/riven/data"
         "${library}:/mount:rshared"
@@ -112,7 +128,7 @@ in
         BACKEND_URL = "http://riven:8080";
         DATABASE_URL = "/riven/data/riven.db";
       };
-      environmentFiles = [ config.services.onepassword-secrets.secretPaths.rivenEnv ];
+      environmentFiles = [ config.services.onepassword-secrets.templatePaths.rivenEnv ];
       volumes = [ "/var/lib/riven-frontend:/riven/data" ];
       ports = [ "3000:3000" ];
       networks = [ "jellyfin" ];

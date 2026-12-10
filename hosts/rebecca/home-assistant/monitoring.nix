@@ -1,17 +1,19 @@
 { config, ... }:
 {
-  # multiline 1password field, a YAML mapping consumed as secrets.yaml:
-  #   jellyfin_api_key   (Jellyfin -> Dashboard -> API Keys)
-  services.onepassword-secrets.secrets.homeAssistantSecrets = {
-    reference = "op://deploy/home-assistant/secrets";
-    path = "${config.services.home-assistant.configDir}/secrets.yaml";
-    owner = "hass";
-    group = "hass";
-    mode = "0400";
-    services = [ "home-assistant" ];
+  services.onepassword-secrets = {
+    templates.homeAssistantSecrets = {
+      path = "${config.services.home-assistant.configDir}/secrets.yaml";
+      content = ''
+        jellyfin_api_key: ${config.services.onepassword-secrets.placeholder.jellyfinApiKey}
+      '';
+      owner = "hass";
+      group = "hass";
+      mode = "0400";
+      services = [ "home-assistant" ];
+    };
   };
 
-  # opnix writes the secret before home-assistant.service creates its
+  # opnix writes secrets.yaml before home-assistant.service creates its
   # StateDirectory, so the config dir has to already exist at that point.
   systemd.tmpfiles.rules = [
     "d ${config.services.home-assistant.configDir} 0700 hass hass - -"
