@@ -41,6 +41,5 @@
     };
 
     servers.doop.url = "https://design.drawbu.dev/mcp";
-    servers.paper.url = "https://mcp.paper.design";
   };
 }

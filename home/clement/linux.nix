@@ -48,7 +48,6 @@
       freecad
       cine
       vinegar
-      custom.paper-desktop
 
       librepods
       awww
