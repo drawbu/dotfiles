@@ -56,6 +56,7 @@ in
         llm.pi
       ]
       ++ lib.optionals config.mod.profiles.desktop.enable [
+        llm.agent-desktop
         llm.herdr-app
       ];
   };

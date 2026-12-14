@@ -21,6 +21,7 @@ in
     settings = {
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
+        toolkit-accessibility = true; # lets agent-desktop read Chromium apps
       };
     };
   };
