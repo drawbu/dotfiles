@@ -23,7 +23,11 @@
 
     services = {
       pulseaudio.enable = false;
-      upower.enable = true;
+      upower = {
+        enable = true;
+        criticalPowerAction = "Hibernate";
+        percentageAction = 4;
+      };
       # For the file manager
       gvfs.enable = true;
       tumbler.enable = true;

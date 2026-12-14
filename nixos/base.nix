@@ -7,7 +7,11 @@
   boot = {
     kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
     consoleLogLevel = 0;
-    kernelParams = [ "quiet" ];
+    kernelParams = [
+      "quiet"
+      "resumeflags=x-systemd.device-timeout=0"
+    ];
+    initrd.systemd.settings.Manager.DefaultDeviceTimeoutSec = "infinity";
   };
 
   time.timeZone = "Europe/Paris";
