@@ -59,7 +59,7 @@ in
         (lib.hiPrio nodejs_26)
         # libserdes does not build against glibc 2.44.
         previous.kcat
-        dbeaver-bin
+        previous.dbeaver-bin
         # unstable.bruno
         bruno-cli
         wsl-open
@@ -91,7 +91,24 @@ in
       ];
 
       programs.nh.flake = "${config.home.homeDirectory}/perso/dotfiles";
-      programs.zed-editor.enable = true;
+      programs.zed-editor = {
+        enable = true;
+        extensions = [
+          "angular"
+          "freemarker"
+          "java"
+        ];
+        userSettings = {
+          file_types = {
+            SQL = [ "*.sql" ];
+            FreeMarker = [ "*.tpl" ];
+          };
+          lsp = {
+            angular.initialization_options = { };
+            jdtls.settings.java_home = "${pkgs.jdk25.home}";
+          };
+        };
+      };
       programs.zathura.enable = true;
       programs.obsidian = {
         enable = true;

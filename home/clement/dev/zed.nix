@@ -8,6 +8,8 @@
   programs.zed-editor = {
     enable = lib.mkDefault config.mod.profiles.desktop.enable;
     package = pkgs.unstable.zed-editor;
+    mutableUserSettings = true;
+    mutableUserKeymaps = true;
 
     extensions = [
       "astro"
@@ -17,7 +19,6 @@
       "dockerfile"
       "git-firefly"
       "html"
-      "java"
       "kdl"
       "latex"
       "lua"
@@ -72,6 +73,8 @@
       collaboration_panel.dock = "left";
       git_panel.dock = "left";
       tabs.git_status = true;
+      sticky_scroll.enabled = true;
+      autoscroll_on_clicks = true;
       diagnostics.inline.enabled = true;
       calls.mute_on_join = true;
       git = {
@@ -95,10 +98,6 @@
           "!basedpyright"
           "!pyright"
         ];
-        SQL.language_servers = [
-          "squawk --config backend/reflog-database/migrations/.squawk.toml server"
-          # "!pg"
-        ];
         Zig.show_edit_predictions = false;
         Typst.allow_rewrap = "anywhere";
         LaTeX.allow_rewrap = "anywhere";
@@ -113,7 +112,6 @@
           };
         };
         rust-analyzer.initialization_options.cargo.targetDir = true;
-        jdtls.settings.java_home = "${pkgs.jdk25.home}";
       };
     };
 

@@ -58,13 +58,11 @@
       alias.l = "log --oneline --decorate --graph";
     };
     ignores = [
-      # Config
       ".vscode"
       ".idea"
       ".claude"
       ".codex"
-
-      # Cache & env
+      "postgres-language-server.jsonc"
       "__pycache__"
       ".?venv"
       ".DS_Store"
@@ -77,15 +75,9 @@
       ".jj"
       "node_modules"
       "target"
-
-      ## Executables files
       "*.out"
-
-      ## Nix
       "result"
       "result-*"
-
-      ## for my stuff
       "local"
       "notes.md"
     ];

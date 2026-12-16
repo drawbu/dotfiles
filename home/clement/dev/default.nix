@@ -49,6 +49,7 @@
       settings = {
         theme_dark = "catppuccin-mocha";
         theme_light = "catppuccin-latte";
+        show_startup_tips = false;
       };
     };
   };
@@ -173,6 +174,7 @@
         yaml-language-server
         typos-lsp
         harper
+        postgres-language-server
 
         typst
         asciinema
