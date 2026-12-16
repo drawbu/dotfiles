@@ -5,6 +5,7 @@
     ../../nixos/users/clement.nix
     ./atuin.nix
     ./caddy.nix
+    ./doop.nix
     ./hardware.nix
     ./home-assistant
     ./jellyfin.nix

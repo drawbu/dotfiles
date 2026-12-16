@@ -40,6 +40,7 @@
       env.API_ACCESS_TOKEN.file = config.programs.onepassword-secrets.secretPaths.homeAssistantMcpToken;
     };
 
+    servers.doop.url = "https://design.drawbu.dev/mcp";
     servers.paper.url = "https://mcp.paper.design";
   };
 }
