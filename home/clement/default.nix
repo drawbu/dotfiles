@@ -8,7 +8,7 @@
 {
   imports = [
     finputs.opnix.homeManagerModules.default
-    ./browsers
+    ./browsers.nix
     ./desktop.nix
     ./dev
     ./fonts.nix
@@ -16,7 +16,6 @@
     ./profiles.nix
     ./wallpapers
     ./yank.nix
-    ./paper.nix
   ];
 
   programs.home-manager.enable = true;

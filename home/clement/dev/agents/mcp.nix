@@ -39,5 +39,7 @@
       ];
       env.API_ACCESS_TOKEN.file = config.programs.onepassword-secrets.secretPaths.homeAssistantMcpToken;
     };
+
+    servers.paper.url = "https://mcp.paper.design";
   };
 }

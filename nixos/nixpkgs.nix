@@ -24,6 +24,7 @@
         }
       )
 
+      (import ../pkgs)
       finputs.hyprqtile.overlays.default
       (final: prev: {
         extra = {
