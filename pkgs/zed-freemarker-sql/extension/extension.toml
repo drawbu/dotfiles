@@ -1,0 +1,10 @@
+id = "freemarker-sql"
+name = "Freemarker SQL"
+version = "0.1.0"
+schema_version = 1
+description = "SQL templated with Freemarker"
+authors = ["Clément (drawbu)"]
+
+[grammars.freemarker]
+repository = "https://github.com/debba/tree-sitter-freemarker"
+rev = "36bb2937c43abea5f8fb1ddc89cf2730da5fec0e"

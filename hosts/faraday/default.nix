@@ -91,17 +91,17 @@ in
       ];
 
       programs.nh.flake = "${config.home.homeDirectory}/perso/dotfiles";
+
       programs.zed-editor = {
         enable = true;
         extensions = [
           "angular"
-          "freemarker"
           "java"
         ];
         userSettings = {
           file_types = {
             SQL = [ "*.sql" ];
-            FreeMarker = [ "*.tpl" ];
+            "Freemarker SQL" = [ "*.tpl" ];
           };
           lsp = {
             angular.initialization_options = { };
@@ -109,6 +109,8 @@ in
           };
         };
       };
+      xdg.dataFile."zed/extensions/installed/freemarker-sql".source = pkgs.custom.zed-freemarker-sql;
+
       programs.zathura.enable = true;
       programs.obsidian = {
         enable = true;
