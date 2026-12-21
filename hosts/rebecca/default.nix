@@ -7,6 +7,7 @@
     ./caddy.nix
     ./doop.nix
     ./hardware.nix
+    ./harmonia.nix
     ./home-assistant
     ./jellyfin.nix
   ];
