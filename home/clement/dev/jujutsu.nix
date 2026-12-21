@@ -74,6 +74,7 @@ in
       };
 
       remotes.origin.auto-track-bookmarks = "glob:'clement/*' | 'main' | 'master'";
+      remotes.origin.auto-track-created-bookmarks = "*";
 
       revset-aliases = {
         "wip()" = "description(regex:'^(?:wip|WIP).*')";

@@ -27,13 +27,10 @@
       gnome-font-viewer
       file-roller
       nautilus
-      # segfaults otherwise https://github.com/NixOS/nixpkgs/pull/557126
-      # (unstable.orca-slicer.overrideAttrs (old: {
-      #   buildInputs = lib.remove pkgs.unstable.gcc-unwrapped old.buildInputs;
-      # }))
-      (bambu-studio.override {
-        withNvidiaGLWorkaround = lib.elem "nvidia" osConfig.services.xserver.videoDrivers;
-      })
+      unstable.orca-slicer
+      # (unstable.bambu-studio.override {
+      #   withNvidiaGLWorkaround = lib.elem "nvidia" osConfig.services.xserver.videoDrivers;
+      # })
       appimage-run
       pavucontrol
       pwvucontrol
