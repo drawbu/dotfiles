@@ -196,6 +196,7 @@
         # linux-manual
         valgrind
         gdb
+        custom.blood
       ];
   };
 }

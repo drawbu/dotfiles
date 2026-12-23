@@ -1,11 +1,15 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
 let
   skills = {
     riven-triage = ./skills/riven-triage;
+  }
+  // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+    blood = "${pkgs.custom.blood}/share/skills/blood/skill";
   };
 in
 {
@@ -42,7 +46,10 @@ in
         source = ./skills;
         recursive = true;
       };
-    };
+    }
+    // lib.mapAttrs' (
+      name: source: lib.nameValuePair ".agents/skills/${name}" { inherit source; }
+    ) skills;
 
     packages =
       with pkgs;
