@@ -35,6 +35,7 @@
         pruneTags = true;
         all = true;
       };
+      transfer.connectivityCheck = "auto";
       commit.verbose = true;
       rerere = {
         enabled = true;

@@ -231,6 +231,9 @@ jj log --ignore-working-copy --no-graph --reversed --color never \
   -r '@ | (latest(heads(::@ & (bookmarks() | remote_bookmarks()))) ~ @)' \
   -T 'separate(" ",
     bookmarks,
+    if(!bookmarks && self.contained_in("coalesce(heads(::@ & (bookmarks() | remote_bookmarks())), @)"),
+      "(detached)"
+    ),
     if(current_working_copy && conflict, "conflict"),
     if(current_working_copy && divergent, "divergent"),
   ) ++ " "' 2> /dev/null

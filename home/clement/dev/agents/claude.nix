@@ -48,6 +48,7 @@ in
       skipAutoPermissionPrompt = true;
       disableClaudeAiConnectors = true;
       disableArtifact = true;
+      skillOverrides.auto-mode-setup = "off";
 
       env = {
         AGENT = "1";

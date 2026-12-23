@@ -10,6 +10,9 @@ dirty shortcut to avoid the round trip.
 Before ending task, make sure the project builds, lints and relevant tests pass.
 For UI changes, check against a real browser.
 
+Before finishing a non-trivial change, run the review below and fix the relevant
+issues yourself.
+
 
 ## review
 

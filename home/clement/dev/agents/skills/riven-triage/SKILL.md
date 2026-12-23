@@ -123,8 +123,7 @@ The image is pinned in `jellyfin.nix`. Before blaming config, check whether the
 pin is actually behind:
 
 ```bash
-GIT_CONFIG_GLOBAL=/dev/null git clone --filter=blob:none \
-  https://github.com/rivenmedia/riven.git local/repos/riven
+cd "$(depsrc path gh:rivenmedia/riven)"
 ```
 
 Then read the real code rather than guessing at settings names — every claim in

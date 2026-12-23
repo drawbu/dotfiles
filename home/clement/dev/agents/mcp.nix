@@ -41,5 +41,6 @@
     };
 
     servers.doop.url = "https://design.drawbu.dev/mcp";
+    servers.granola.url = "https://mcp.granola.ai/mcp";
   };
 }

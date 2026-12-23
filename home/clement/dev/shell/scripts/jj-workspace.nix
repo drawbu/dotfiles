@@ -147,11 +147,16 @@ let
           *) usage ;;
         esac
 
-        local current name root main
+        local current main_path name root main
         current=$(jj root)
-        jj workspace list --ignore-working-copy \
-          -T 'if(self.root(), self.name() ++ "\t" ++ self.root() ++ "\n")' |
+        main_path=$(main_root)
+        # Run from the main workspace, whose path jj does not record in
+        # repositories created by older versions.
+        jj workspace list --ignore-working-copy --repository "$main_path" \
+          -T 'if(current_workspace || self.root(),
+            self.name() ++ "\t" ++ if(!current_workspace, self.root()) ++ "\n")' |
           while IFS=$'\t' read -r name root; do
+            root=''${root:-$main_path}
             main=""
             [[ ! -d "$root/.jj/repo" ]] || main="*"
             if [[ -n "$color" && "$root" == "$current" ]]; then

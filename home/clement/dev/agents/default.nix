@@ -47,7 +47,6 @@ in
     packages =
       with pkgs;
       [
-        llm.skills
         llm.agent-browser
         extra.depsrc
         llm.herdr-core

@@ -61,6 +61,7 @@ in
 
       colors = authorColors // {
         "author ${config.programs.git.settings.user.email}" = "yellow";
+        "description body" = "#737689";
       };
 
       ui = {
@@ -209,6 +210,18 @@ in
             label("diff removed", "-" ++ commit.diff().stat().total_removed())
           )
         '';
+        # Built-in summary, plus a marker when the description has a body.
+        "format_commit_description_summary(commit)" = ''
+          if(commit.description(),
+            separate(" ",
+              commit.description().first_line(),
+              if(commit.description().trim_end().lines().len() > 1,
+                label("description body", "[..]")
+              ),
+            ),
+            label(if(commit.empty(), "empty"), description_placeholder),
+          )
+        '';
         # Built-in header, plus format_diff_stats.
         "format_short_commit_header(commit)" = ''
           separate(" ",
@@ -316,6 +329,17 @@ in
 
   programs.jjui = {
     enable = true;
+    # Keeps the uncolored text next to the graph, fixed in 0.11.
+    package =
+      lib.throwIf (lib.versionAtLeast pkgs.jjui.version "0.11") "jjui: drop the row_line.go override"
+        pkgs.jjui.overrideAttrs
+        (prev: {
+          postPatch = (prev.postPatch or "") + ''
+            substituteInPlace internal/parser/row_line.go --replace-fail \
+              'gr.Segments = segments[i+1:]' \
+              'gr.Segments = append(gr.Segments, segments[i+1:]...)'
+          '';
+        });
     settings = {
       ui.auto_refresh_interval = 5;
       revisions.revset = "default_log()";
