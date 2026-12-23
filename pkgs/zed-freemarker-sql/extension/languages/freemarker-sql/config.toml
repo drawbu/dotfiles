@@ -1,6 +1,6 @@
 name = "Freemarker SQL"
 grammar = "freemarker"
-path_suffixes = []
+path_suffixes = ["tpl"]
 line_comments = ["<#-- ", " -->"]
 block_comment = ["<#--", "-->"]
 brackets = [

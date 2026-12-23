@@ -99,10 +99,6 @@ in
           "java"
         ];
         userSettings = {
-          file_types = {
-            SQL = [ "*.sql" ];
-            "Freemarker SQL" = [ "*.tpl" ];
-          };
           lsp = {
             angular.initialization_options = { };
             jdtls.settings.java_home = "${pkgs.jdk25.home}";

@@ -1,0 +1,19 @@
+--- a/grammar.js
++++ b/grammar.js
+@@ -51,11 +51,15 @@
+     // ── Entry point ───────────────────────────────────────────────────────────
+     // A PL/pgSQL function body is: optional compiler options, a block, optional semicolon.
+     source_file: $ => seq(
++      optional($.dollar_quote),
+       optional($.comp_options),
+       $.pl_block,
+-      optional(';')
++      optional(';'),
++      optional($.dollar_quote)
+     ),
+ 
++    dollar_quote: _ => /\$([a-zA-Z_\u0080-\u00ff][a-zA-Z0-9_\u0080-\u00ff]*)?\$/,
++
+     // ── Compiler options ──────────────────────────────────────────────────────
+     // #option dump / #print_strict_params on|off / #variable_conflict ...
+     comp_options: $ => repeat1($.comp_option),

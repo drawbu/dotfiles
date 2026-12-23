@@ -29,7 +29,6 @@
       "postgres-language-server"
       "prisma"
       "scss"
-      "sql"
       "svelte"
       "templ"
       "toml"
@@ -128,5 +127,9 @@
           ];
         }
       ];
+  };
+
+  xdg.dataFile."zed/extensions/installed/postgres" = lib.mkIf config.programs.zed-editor.enable {
+    source = pkgs.custom.zed-postgres;
   };
 }
