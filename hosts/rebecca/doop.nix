@@ -80,6 +80,7 @@ in
         # inside its own user namespace
         "@pkey"
         "chroot"
+        "mincore" # Chromium's memory instrumentation
       ];
       UMask = "0077";
     };

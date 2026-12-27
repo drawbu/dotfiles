@@ -34,7 +34,7 @@
     jj-mesh.inputs.nixpkgs.follows = "nixpkgs";
     jj-mesh.inputs.jujutsu.follows = "jj";
 
-    opnix.url = "github:brizzbuzz/opnix/v0.12.0";
+    opnix.url = "github:brizzbuzz/opnix/v0.13.0";
     opnix.inputs.nixpkgs.follows = "nixpkgs";
     opnix.inputs.flake-utils.follows = "jj/flake-utils";
 
@@ -46,7 +46,7 @@
     llm-agents.inputs.flake-parts.follows = "yank/flake-parts";
     llm-agents.inputs.systems.follows = "systems";
 
-    depsrc.url = "github:baptiste0928/depsrc/v0.1.1";
+    depsrc.url = "github:baptiste0928/depsrc/v0.1.2";
     depsrc.inputs.nixpkgs.follows = "nixpkgs_unstable";
   };
 

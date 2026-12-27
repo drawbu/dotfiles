@@ -4,7 +4,7 @@
     templates.homeAssistantSecrets = {
       path = "${config.services.home-assistant.configDir}/secrets.yaml";
       content = ''
-        jellyfin_api_key: ${config.services.onepassword-secrets.placeholder.jellyfinApiKey}
+        jellyfin_authorization: 'MediaBrowser Token="${config.services.onepassword-secrets.placeholder.jellyfinApiKey}"'
       '';
       owner = "hass";
       group = "hass";
@@ -22,7 +22,7 @@
   services.home-assistant.config.rest = [
     {
       resource = "http://127.0.0.1:8096/Items/Counts";
-      headers."X-Emby-Token" = "!secret jellyfin_api_key";
+      headers.Authorization = "!secret jellyfin_authorization";
       scan_interval = 300;
       sensor = [
         {
@@ -50,7 +50,7 @@
     }
     {
       resource = "http://127.0.0.1:8096/Sessions";
-      headers."X-Emby-Token" = "!secret jellyfin_api_key";
+      headers.Authorization = "!secret jellyfin_authorization";
       scan_interval = 60;
       sensor = [
         {

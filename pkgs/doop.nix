@@ -7,21 +7,23 @@
   makeBinaryWrapper,
   makeFontsConf,
   patchelfUnstable,
+  runCommand,
   bun,
   nodejs_26,
   chromium,
   dejavu_fonts,
+  ghostscript_headless,
   liberation_ttf,
   noto-fonts-color-emoji,
 }:
 let
-  version = "0.19.0";
+  version = "0.20.0";
 
   src = fetchFromGitHub {
     owner = "doop-design";
     repo = "doop";
     tag = "v${version}";
-    hash = "sha256-Mns3rKDpbqyDWGCA0f3ivWDRPTlTxddbVm8VhDklva0=";
+    hash = "sha256-IVMP0Ab8z1pupnMEHOGHB/Ncxn31UKUhP4T059NyZ6I=";
   };
 
   # `full` builds the client, `production` ships with the server.
@@ -49,7 +51,7 @@ let
 
     dontInstall = true;
 
-    outputHash = "sha256-edjwUSQ92+FqfDSlwNbEDQqusWqcAz03AjVvqle/dj8=";
+    outputHash = "sha256-vqBLebM7H0WoQ7w3Hr7vz/OkeCSjLYkbW2ma6KIR3tA=";
     outputHashMode = "recursive";
   };
 
@@ -61,6 +63,11 @@ let
       noto-fonts-color-emoji
     ];
   };
+
+  # nixpkgs compiles Ghostscript's profiles into the binary, doop needs the file
+  cmykProfile = runCommand "default_cmyk.icc" { } ''
+    tar -xOf ${ghostscript_headless.src} --wildcards '*/iccprofiles/default_cmyk.icc' > $out
+  '';
 in
 stdenv.mkDerivation {
   pname = "doop";
@@ -79,8 +86,10 @@ stdenv.mkDerivation {
   buildInputs = [ (lib.getLib stdenv.cc.cc) ];
 
   postPatch = ''
-    substituteInPlace server/routes/static.ts server/buildId.ts \
+    substituteInPlace server/routes/static.ts server/realtime/join.ts \
       --replace-fail "path.join(process.cwd(), 'dist'" "path.join('$out/share/doop/dist'"
+    substituteInPlace server/cmykProfile.ts \
+      --replace-fail /usr/share/color/icc/ghostscript/default_cmyk.icc ${cmykProfile}
   '';
 
   buildPhase = ''
@@ -95,7 +104,7 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
     mkdir -p $out/share/doop
-    cp -R dist server shared package.json $out/share/doop
+    cp -R dist generated server shared package.json $out/share/doop
     cp -R ${modules}/production $out/share/doop/node_modules
     chmod -R u+w $out/share/doop/node_modules
     # bun installs the musl builds of native modules too
@@ -105,6 +114,7 @@ stdenv.mkDerivation {
       --add-flags $out/share/doop/server/index.ts \
       --set NODE_ENV production \
       --set-default CHROME_PATH ${lib.getExe chromium} \
+      --set-default GHOSTSCRIPT_PATH ${lib.getExe ghostscript_headless} \
       --set-default FONTCONFIG_FILE ${fonts}
     runHook postInstall
   '';

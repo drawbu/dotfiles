@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
@@ -13,15 +12,6 @@
 
   networking.hostName = "lucy";
   system.stateVersion = "26.05";
-
-  # 7.4 carries the mt7925 MLO roaming and reset fixes.
-  boot.kernelPackages = pkgs.linuxPackages_testing;
-  assertions = [
-    {
-      assertion = lib.versionOlder pkgs.linuxPackages_latest.kernel.version "7.4";
-      message = "linuxPackages_latest reached 7.4: move lucy back to it.";
-    }
-  ];
 
   home-manager.users.clement = {
     imports = [ ../../home/clement/linux.nix ];
