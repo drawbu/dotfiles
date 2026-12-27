@@ -161,6 +161,18 @@ in
     openFirewall = true;
   };
 
+  # Riven authenticates with the `api_key` parameter, off by default since
+  # Jellyfin 12, and processes nothing until its updater connects.
+  systemd.services.jellyfin.preStart = ''
+    config=${config.services.jellyfin.configDir}/system.xml
+    if [ -f "$config" ]; then
+      sed -i \
+        -e '/<EnableLegacyAuthorization>/d' \
+        -e 's|</ServerConfiguration>|  <EnableLegacyAuthorization>true</EnableLegacyAuthorization>\n&|' \
+        "$config"
+    fi
+  '';
+
   services.caddy.virtualHosts = {
     "jellyfin.drawbu.dev".extraConfig = ''
       reverse_proxy 127.0.0.1:8096
