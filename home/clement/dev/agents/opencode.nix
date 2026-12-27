@@ -5,6 +5,11 @@
   ...
 }:
 {
+  programs.onepassword-secrets.secrets.openrouterToken = {
+    path = ".config/opencode/openrouter-token";
+    reference = "op://nixos/opencode/openrouter-token";
+  };
+
   programs.opencode = {
     enable = true;
     package = pkgs.llm.opencode;
@@ -13,21 +18,25 @@
     enableMcpIntegration = true;
 
     settings = {
-      model = "openrouter/openai/gpt-5.6-terra";
-      small_model = "openrouter/deepseek/deepseek-v4.1-flash";
+      model = "openrouter/deepseek/deepseek-v4.1-flash-1214";
+      small_model = "openrouter/deepseek/deepseek-v4.1-flash-1214";
 
       shell = lib.getExe config.programs.zsh.package;
 
       share = "disabled";
 
+      websearch.provider = "random";
+
       lsp = true;
-      experimental.disable_paste_summary = true;
 
       enabled_providers = [
+        "claude-agent"
         "openai"
         "openrouter"
         "opencode"
       ];
+
+      provider.openrouter.options.apiKey = "{file:${config.programs.onepassword-secrets.secretPaths.openrouterToken}}";
 
       permission = {
         bash = {

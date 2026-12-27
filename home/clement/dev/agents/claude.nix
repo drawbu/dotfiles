@@ -47,7 +47,6 @@ in
       awaySummaryEnabled = false;
       skipAutoPermissionPrompt = true;
       disableClaudeAiConnectors = true;
-      disableArtifact = true;
       skillOverrides.auto-mode-setup = "off";
 
       env = {
@@ -121,6 +120,11 @@ in
 
       permissions = {
         defaultMode = "auto";
+
+        allow = [
+          "Edit(~/Developer/**/local/**)"
+          "Edit(~/sfsu/**/local/**)"
+        ];
 
         deny =
           map (cmd: "Bash(${cmd})") [
