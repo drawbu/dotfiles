@@ -21,6 +21,9 @@
 
         gsettings set org.gnome.desktop.interface color-scheme "prefer-$theme"
         gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme"
+
+        # redraw offsreen windows
+        niri msg action force-send-frame-callbacks
       '';
     })
   ];

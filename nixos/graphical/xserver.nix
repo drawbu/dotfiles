@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   config = lib.mkIf config.mod.profiles.desktop.enable {
     services.xserver = {
@@ -11,7 +16,10 @@
 
     services.displayManager.gdm.enable = false;
 
-    programs.niri.enable = true;
+    programs.niri = {
+      enable = true;
+      package = pkgs.unstable.niri;
+    };
 
     # NixOS otherwise injects a stripped PATH via Environment= on the niri.service
     # unit which shadows the imported user-manager PATH. Disabling the default

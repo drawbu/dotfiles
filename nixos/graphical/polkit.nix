@@ -15,7 +15,7 @@ in
       user.services.${pgaa} = {
         description = pgaa;
         wantedBy = [ "graphical-session.target" ];
-        wants = [ "graphical-session.target" ];
+        partOf = [ "graphical-session.target" ];
         after = [ "graphical-session.target" ];
         serviceConfig = {
           Type = "simple";

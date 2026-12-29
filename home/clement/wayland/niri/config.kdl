@@ -87,11 +87,7 @@ window-rule {
 }
 
 // on-demand VRR only kicks in for windows opting into it
-window-rule {
-    match app-id=r#"^gamescope$"#
-    match app-id=r#"^steam_app_\d+$"#
-    variable-refresh-rate true
-}
+window-rule { variable-refresh-rate "fullscreen-only"; }
 
 // Block out password managers from screen capture
 window-rule {
@@ -157,7 +153,7 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-client" "--brightness" "lower"; }
 
     // Windows manipulation
-    Mod+O repeat=false { toggle-overview; }
+    Mod { release { toggle-overview; }; }
     Mod+X repeat=false { close-window; }
 
     Mod+Left  { focus-column-left; }
@@ -201,12 +197,12 @@ binds {
     Mod+WheelScrollRight                 { focus-column-right; }
     Mod+WheelScrollLeft                  { focus-column-left; }
 
-    Mod+Shift+Q { focus-workspace 1; }
-    Mod+Shift+W { focus-workspace 2; }
-    Mod+Shift+E { focus-workspace 3; }
-    Mod+Shift+R { focus-workspace 4; }
-    Mod+Shift+T { focus-workspace 5; }
-    Mod+Shift+Y { focus-workspace 6; }
+    Mod+Shift+Q { focus-workspace 1 skip-animation=true; }
+    Mod+Shift+W { focus-workspace 2 skip-animation=true; }
+    Mod+Shift+E { focus-workspace 3 skip-animation=true; }
+    Mod+Shift+R { focus-workspace 4 skip-animation=true; }
+    Mod+Shift+T { focus-workspace 5 skip-animation=true; }
+    Mod+Shift+Y { focus-workspace 6 skip-animation=true; }
     Mod+Ctrl+Q { move-column-to-workspace 1; }
     Mod+Ctrl+W { move-column-to-workspace 2; }
     Mod+Ctrl+E { move-column-to-workspace 3; }
@@ -214,7 +210,7 @@ binds {
     Mod+Ctrl+T { move-column-to-workspace 5; }
     Mod+Ctrl+Y { move-column-to-workspace 6; }
 
-    Mod+Tab { focus-workspace-previous; }
+    Mod+Tab { focus-workspace-previous skip-animation=true; }
 
     Mod+F       { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
