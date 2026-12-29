@@ -3,12 +3,17 @@ let
   configFile = pkgs.writeText "config.kdb" ''
     ;; Kanata config for caps to esc+ctrl
 
+    ;; tap-hold-press only sees keys outside defsrc with this on
+    (defcfg
+      process-unmapped-keys yes
+    )
+
     (defsrc
       caps
     )
 
     (defalias
-      escctrl (tap-hold 200 200 esc lctrl)
+      escctrl (tap-hold-press 200 200 esc lctrl)
     )
 
     (deflayer base
