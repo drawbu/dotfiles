@@ -77,6 +77,13 @@ in
       remotes.origin.auto-track-bookmarks = "glob:'clement/*' | 'main' | 'master'";
       remotes.origin.auto-track-created-bookmarks = "*";
 
+      "--scope" = [
+        {
+          "--when".repositories = [ "/mnt/c" ];
+          working-copy.exec-bit-change = "ignore";
+        }
+      ];
+
       revset-aliases = {
         "wip()" = "description(regex:'^(?:wip|WIP).*')";
         "mine()" = "author(regex:'@drawbu\\.dev$')";
