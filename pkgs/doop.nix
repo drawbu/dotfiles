@@ -17,13 +17,13 @@
   noto-fonts-color-emoji,
 }:
 let
-  version = "0.20.0";
+  version = "0.21.0";
 
   src = fetchFromGitHub {
     owner = "doop-design";
     repo = "doop";
     tag = "v${version}";
-    hash = "sha256-IVMP0Ab8z1pupnMEHOGHB/Ncxn31UKUhP4T059NyZ6I=";
+    hash = "sha256-55y40LGe9a3F3REtg+iqZQ1qh+lKrMXYPKAcEjD64AU=";
   };
 
   # `full` builds the client, `production` ships with the server.
@@ -86,9 +86,9 @@ stdenv.mkDerivation {
   buildInputs = [ (lib.getLib stdenv.cc.cc) ];
 
   postPatch = ''
-    substituteInPlace server/routes/static.ts server/realtime/join.ts \
+    substituteInPlace server/http/routes/static.ts server/realtime/join.ts \
       --replace-fail "path.join(process.cwd(), 'dist'" "path.join('$out/share/doop/dist'"
-    substituteInPlace server/cmykProfile.ts \
+    substituteInPlace server/render/cmykProfile.ts \
       --replace-fail /usr/share/color/icc/ghostscript/default_cmyk.icc ${cmykProfile}
   '';
 

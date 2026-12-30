@@ -12,7 +12,7 @@
   writableTmpDirAsHomeHook,
 }:
 let
-  version = "0.0.25";
+  version = "0.0.28";
   llvm = llvmPackages_23;
 
   # the wrapped bintools come before lld, which only adds wasm-ld
@@ -30,7 +30,7 @@ let
     repo = "blood";
     tag = "v${version}";
     sparseCheckout = [ "std" ];
-    hash = "sha256-nYJVrBgByW6ow7TmALKWfn27sSgode4dX+6LauFA8zU=";
+    hash = "sha256-pEkxR4grMXQtQPjlmE9ysDDjdR/7PvEcrczt1Jnh6uo=";
   };
 in
 stdenv.mkDerivation {
@@ -39,7 +39,7 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/anomalyco/blood/releases/download/v${version}/blood-${version}-linux-x86_64.tar.gz";
-    hash = "sha256-DF6Qh37aKhdFANvgLzezWwxedxp+YJGbPrQstRf9foQ=";
+    hash = "sha256-ZyL0jsBAcBdZXAU5aCB3EyOFYHcQ8WV+N2aISmSDNls=";
   };
   sourceRoot = ".";
 
@@ -60,6 +60,9 @@ stdenv.mkDerivation {
     runHook preInstall
     install -Dm755 -t $out/libexec/blood blood blood-dev
     install -Dm644 -t $out/share/licenses/blood LICENSE THIRD-PARTY-NOTICES.md UNICODE-LICENSE.txt
+    # read by `blood guide` and `blood rewrite`, looked up beside the executable
+    mkdir $out/libexec/blood/share
+    cp -r share/guide share/migrations $out/libexec/blood/share
 
     autoPatchelf --no-recurse $out/libexec/blood
     for bin in blood blood-dev; do
