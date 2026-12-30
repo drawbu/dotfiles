@@ -424,6 +424,7 @@
         "nixpkgs_unstable": "nixpkgs_unstable",
         "opnix": "opnix",
         "systems": "systems",
+        "voxtype": "voxtype",
         "yank": "yank"
       }
     },
@@ -460,6 +461,31 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "voxtype": {
+      "inputs": {
+        "flake-utils": [
+          "jj",
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs_unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798588316,
+        "narHash": "sha256-vcouq6Pn7h8YIc4PUkT3AI8Uj2WoRON2jiHPVuAgb50=",
+        "owner": "peteonrails",
+        "repo": "voxtype",
+        "rev": "71f91187f9ead24d223ee446a6c07c8357f6d121",
+        "type": "github"
+      },
+      "original": {
+        "owner": "peteonrails",
+        "ref": "v2.0.0",
+        "repo": "voxtype",
         "type": "github"
       }
     },

@@ -138,6 +138,12 @@ binds {
     Super+Alt+L hotkey-overlay-title="Lock the Screen"   { spawn "loginctl" "lock-session"; }
     Super+Alt+H hotkey-overlay-title="Hibernate"         { spawn "vicinae" "vicinae://launch/power/hibernate"; }
 
+    // Hold to dictate
+    Control_R {
+        press { spawn "voxtype" "record" "start"; }
+        release { spawn "voxtype" "record" "stop"; }
+    }
+
     // IO Controls
     XF86AudioRaiseVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "raise"; }
     XF86AudioLowerVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "lower"; }

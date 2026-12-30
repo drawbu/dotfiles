@@ -6,6 +6,7 @@
     ./mimeapps.nix
     ./niri
     ./swayidle.nix
+    ./voxtype.nix
     ./waybar.nix
   ];
 }

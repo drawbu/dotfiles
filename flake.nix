@@ -48,6 +48,10 @@
 
     depsrc.url = "github:baptiste0928/depsrc/v0.1.2";
     depsrc.inputs.nixpkgs.follows = "nixpkgs_unstable";
+
+    voxtype.url = "github:peteonrails/voxtype/v2.0.0";
+    voxtype.inputs.nixpkgs.follows = "nixpkgs_unstable";
+    voxtype.inputs.flake-utils.follows = "jj/flake-utils";
   };
 
   outputs =
