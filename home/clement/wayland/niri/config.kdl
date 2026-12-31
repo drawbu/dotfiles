@@ -140,8 +140,8 @@ binds {
 
     // Hold to dictate
     Control_R {
-        press { spawn "voxtype" "record" "start"; }
-        release { spawn "voxtype" "record" "stop"; }
+        press { spawn "hex" "dictation" "start"; }
+        release { spawn "hex" "dictation" "stop"; }
     }
 
     // IO Controls

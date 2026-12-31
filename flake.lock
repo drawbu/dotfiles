@@ -106,6 +106,30 @@
         "type": "github"
       }
     },
+    "hex": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs_unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797643918,
+        "narHash": "sha256-/ft91arVLUUlNCcN6pXO+CSjQE9Va6NkVre3MqVfjww=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "26e54a836bad1398b825bccd436b67eb573004b5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "ref": "v3.9.1",
+        "repo": "hex",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -410,6 +434,7 @@
     "root": {
       "inputs": {
         "depsrc": "depsrc",
+        "hex": "hex",
         "home-manager": "home-manager",
         "hyprqtile": "hyprqtile",
         "jj": "jj",
@@ -424,7 +449,6 @@
         "nixpkgs_unstable": "nixpkgs_unstable",
         "opnix": "opnix",
         "systems": "systems",
-        "voxtype": "voxtype",
         "yank": "yank"
       }
     },
@@ -461,31 +485,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "voxtype": {
-      "inputs": {
-        "flake-utils": [
-          "jj",
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs_unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798588316,
-        "narHash": "sha256-vcouq6Pn7h8YIc4PUkT3AI8Uj2WoRON2jiHPVuAgb50=",
-        "owner": "peteonrails",
-        "repo": "voxtype",
-        "rev": "71f91187f9ead24d223ee446a6c07c8357f6d121",
-        "type": "github"
-      },
-      "original": {
-        "owner": "peteonrails",
-        "ref": "v2.0.0",
-        "repo": "voxtype",
         "type": "github"
       }
     },

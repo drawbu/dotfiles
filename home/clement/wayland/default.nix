@@ -3,10 +3,10 @@
     ./cursor.nix
     ./gtk.nix
     ./kanata.nix
+    ./hex.nix
     ./mimeapps.nix
     ./niri
     ./swayidle.nix
-    ./voxtype.nix
     ./waybar.nix
   ];
 }
