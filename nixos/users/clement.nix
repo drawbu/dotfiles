@@ -22,7 +22,7 @@
     ++ lib.optionals config.mod.profiles.desktop.enable [
       "libvirtd"
 
-      # ↓ kanata
+      # ↓ vicinae snippets
       "input"
       "uinput"
     ];

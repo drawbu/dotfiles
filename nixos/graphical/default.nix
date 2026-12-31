@@ -7,6 +7,7 @@
 {
   imports = [
     ./boot.nix
+    ./kanata.nix
     ./polkit.nix
     ./xdg.nix
     ./xserver.nix
@@ -15,11 +16,7 @@
   config = lib.mkIf config.mod.profiles.desktop.enable {
     console.useXkbConfig = true;
 
-    hardware = {
-      bluetooth.enable = true;
-
-      uinput.enable = true;
-    };
+    hardware.bluetooth.enable = true;
 
     services = {
       pulseaudio.enable = false;
