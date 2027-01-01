@@ -95,6 +95,8 @@
       fi
     '';
 
+    services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+
     fonts.enableDefaultPackages = true;
 
     programs._1password.enable = true;

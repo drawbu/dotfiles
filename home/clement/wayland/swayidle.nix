@@ -34,7 +34,7 @@
       }
       {
         timeout = 630;
-        command = "${lib.getExe' pkgs.systemd "systemctl"} suspend";
+        command = "${lib.getExe' pkgs.systemd "systemctl"} suspend-then-hibernate";
       }
     ];
   };
