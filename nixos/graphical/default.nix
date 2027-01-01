@@ -8,6 +8,7 @@
   imports = [
     ./boot.nix
     ./kanata.nix
+    ./microphone.nix
     ./polkit.nix
     ./xdg.nix
     ./xserver.nix
