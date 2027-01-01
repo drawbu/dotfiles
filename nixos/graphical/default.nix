@@ -9,13 +9,16 @@
     ./boot.nix
     ./kanata.nix
     ./microphone.nix
-    ./polkit.nix
     ./xdg.nix
     ./xserver.nix
   ];
 
   config = lib.mkIf config.mod.profiles.desktop.enable {
     console.useXkbConfig = true;
+
+    security.soteria.enable = true;
+    # Restarting between sessions registers a stale XDG_SESSION_ID.
+    systemd.user.services.polkit-soteria.partOf = [ "graphical-session.target" ];
 
     hardware.bluetooth.enable = true;
 
