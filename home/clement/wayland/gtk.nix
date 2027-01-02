@@ -1,18 +1,6 @@
 { pkgs, ... }:
-let
-  catppuccin =
-    variant:
-    pkgs.catppuccin-gtk.override {
-      accents = [ "peach" ];
-      size = "compact";
-      tweaks = [ "rimless" ];
-      inherit variant;
-    };
-in
 {
   home.packages = [
-    (catppuccin "latte")
-
     pkgs.glib # gsettings
   ];
 
@@ -29,8 +17,8 @@ in
   gtk = {
     enable = true;
     theme = {
-      name = "catppuccin-mocha-peach-compact+rimless";
-      package = catppuccin "mocha";
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
     };
     iconTheme = {
       name = "MoreWaita";

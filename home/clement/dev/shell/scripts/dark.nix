@@ -14,9 +14,9 @@
         echo "$theme" > "$THEMEFILE"
         notify-send "Switching to $theme theme" -t 1000
 
-        gtk_theme="catppuccin-mocha-peach-compact+rimless";
+        gtk_theme="adw-gtk3-dark";
         if [ "$theme" = "light" ]; then
-          gtk_theme="catppuccin-latte-peach-compact+rimless";
+          gtk_theme="adw-gtk3";
         fi
 
         gsettings set org.gnome.desktop.interface color-scheme "prefer-$theme"
