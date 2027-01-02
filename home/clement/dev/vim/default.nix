@@ -37,7 +37,7 @@
       plenary-nvim
 
       # Colorscheme & icons.
-      catppuccin-nvim
+      neovim-ayu
       auto-dark-mode-nvim
 
       # Editing niceties bundle.

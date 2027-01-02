@@ -1,13 +1,24 @@
 -- Colorscheme -----------------------------------------------------------------
-require('catppuccin').setup {
-    transparent_background = true,
-    flavour = 'auto',
-    background = {
-        light = 'latte',
-        dark = 'mocha',
-    },
+require('ayu').setup {
+    overrides = function()
+        local colors = require('ayu.colors')
+        return {
+            -- Let the terminal background through.
+            Normal = { bg = 'NONE' },
+            SignColumn = { bg = 'NONE' },
+            FoldColumn = { bg = 'NONE' },
+            WinBar = { bg = 'NONE' },
+            WinBarNC = { bg = 'NONE' },
+
+            -- Ayu leaves these nearly invisible.
+            NormalFloat = { bg = colors.line },
+            LineNr = { fg = colors.gutter_normal },
+            Visual = { bg = colors.selection_bg },
+            WinSeparator = { fg = colors.guide_active, bg = 'NONE' },
+        }
+    end,
 }
-vim.cmd('colorscheme catppuccin')
+vim.cmd.colorscheme('ayu')
 
 -- UI --------------------------------------------------------------------------
 require('lualine').setup {}

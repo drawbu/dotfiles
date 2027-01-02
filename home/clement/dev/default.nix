@@ -47,8 +47,8 @@
     zellij = {
       enable = true;
       settings = {
-        theme_dark = "catppuccin-mocha";
-        theme_light = "catppuccin-latte";
+        theme_dark = "ayu-dark";
+        theme_light = "ayu-light";
         show_startup_tips = false;
       };
     };

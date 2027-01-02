@@ -41,8 +41,8 @@ layout {
 
     focus-ring {
         width 2
-        active-color "#cdd6f4ee"
-        inactive-color "#1e1e2eaa"
+        active-color "#bfbdb6ee"
+        inactive-color "#0b0e14aa"
         urgent-color "#9b0000"
     }
 

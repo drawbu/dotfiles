@@ -44,6 +44,7 @@
       package = pkgs.swaylock-effects;
       settings =
         let
+          colors = import ../palette.nix;
           each =
             part: color:
             lib.genAttrs (map (state: "${part}${state}-color") [
@@ -66,9 +67,9 @@
           indicator-caps-lock = true;
 
           key-hl-color = "ffffff";
-          bs-hl-color = "fab387";
+          bs-hl-color = colors.orange;
           caps-lock-key-hl-color = "ffffff";
-          caps-lock-bs-hl-color = "fab387";
+          caps-lock-bs-hl-color = colors.orange;
           separator-color = "00000000";
         }
         // each "inside" "00000000"
@@ -77,9 +78,9 @@
         // {
           ring-color = "ffffff40";
           ring-clear-color = "ffffff40";
-          ring-caps-lock-color = "f9e2af";
-          ring-ver-color = "89b4fa";
-          ring-wrong-color = "f38ba8";
+          ring-caps-lock-color = colors.yellow;
+          ring-ver-color = colors.blue;
+          ring-wrong-color = colors.red;
         };
     };
 

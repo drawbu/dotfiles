@@ -10,7 +10,7 @@
     systemd.enable = pkgs.stdenv.hostPlatform.isLinux;
     package = if pkgs.stdenv.hostPlatform.isLinux then pkgs.unstable.ghostty else null;
     settings = {
-      theme = "dark:Catppuccin Mocha,light:Catppuccin Latte";
+      theme = "dark:Ayu,light:Ayu Light";
       font-family = "Ioskeley Mono";
 
       shell-integration-features = "ssh-env,ssh-terminfo";

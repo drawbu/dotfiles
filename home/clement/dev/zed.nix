@@ -13,19 +13,18 @@
 
     extensions = [
       "astro"
-      "catppuccin"
-      "catppuccin-blur"
-      "catppuccin-icons"
       "dockerfile"
       "git-firefly"
       "html"
       "kdl"
       "latex"
       "lua"
+      "lucide-icons"
       "make"
       "neocmake"
       "nix"
       "oxc"
+      "phosphor-icons-theme"
       "postgres-language-server"
       "prisma"
       "scss"
@@ -50,10 +49,14 @@
 
       theme = {
         mode = "system";
-        light = "Catppuccin Latte";
-        dark = "Catppuccin Mocha";
+        light = "Ayu Light";
+        dark = "Ayu Dark";
       };
-      icon_theme = "Catppuccin Latte";
+      icon_theme = {
+        mode = "system";
+        light = "Lucide Light";
+        dark = "Phosphor Icons Theme";
+      };
       ui_font_family = "Ioskeley Mono";
       ui_font_size = 16;
       buffer_font_family = "Ioskeley Mono";

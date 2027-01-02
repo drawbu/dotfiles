@@ -1,17 +1,8 @@
-{ pkgs, ... }:
-let
-  btop_catppuccin = pkgs.fetchFromGitHub {
-    owner = "catppuccin";
-    repo = "btop";
-    rev = "f437574b600f1c6d932627050b15ff5153b58fa3";
-    sha256 = "sha256-mEGZwScVPWGu+Vbtddc/sJ+mNdD2kKienGZVUcTSl+c=";
-  };
-in
-{
+_: {
   programs.btop = {
     enable = true;
     settings = {
-      color_theme = "catppuccin_mocha";
+      color_theme = "ayu";
 
       #* If the theme set background should be shown, set to false; if you want terminal background transparency.
       theme_background = false;
@@ -219,13 +210,6 @@ in
       #* Set loglevel for "~/.config/btop/btop.log" levels are: "ERROR" "WARNING" "INFO" "DEBUG".
       #* The level set includes all lower levels, i.e. "DEBUG" will show all logging info.
       log_level = "WARNING";
-    };
-
-    themes = {
-      catppuccin_latte = builtins.readFile "${btop_catppuccin}/themes/catppuccin_latte.theme";
-      catppuccin_frappe = builtins.readFile "${btop_catppuccin}/themes/catppuccin_frappe.theme";
-      catppuccin_macchiato = builtins.readFile "${btop_catppuccin}/themes/catppuccin_macchiato.theme";
-      catppuccin_mocha = builtins.readFile "${btop_catppuccin}/themes/catppuccin_mocha.theme";
     };
   };
 }

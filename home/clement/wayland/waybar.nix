@@ -1,4 +1,7 @@
 { pkgs, ... }:
+let
+  colors = import ../palette.nix;
+in
 {
   programs.waybar = {
     enable = true;
@@ -84,11 +87,11 @@
             weeks-pos = "right";
             on-scroll = 1;
             format = {
-              months = "<span color='#f5a97f'><b>{}</b></span>";
-              days = "<span color='#a5adce'><b>{}</b></span>";
-              weeks = "<span color='#8087a2'><b>W{}</b></span>";
-              weekdays = "<span color='#b7bdf8'><b>{}</b></span>";
-              today = "<span color='#ed8796'><b><u>{}</u></b></span>";
+              months = "<span color='#${colors.orange}'><b>{}</b></span>";
+              days = "<span color='#${colors.fg}'><b>{}</b></span>";
+              weeks = "<span color='#${colors.muted}'><b>W{}</b></span>";
+              weekdays = "<span color='#${colors.blue}'><b>{}</b></span>";
+              today = "<span color='#${colors.red}'><b><u>{}</u></b></span>";
             };
           };
         };
@@ -223,12 +226,12 @@
       }
 
       tooltip {
-        background: #24273A;
+        background: #${colors.bg};
         border-radius: 8px;
       }
 
       tooltip label {
-        color: #cad3f5;
+        color: #${colors.fg};
         margin-right: 5px;
         margin-left: 5px;
       }
@@ -237,32 +240,32 @@
       .modules-center,
       .modules-left {
         background-color: rgba(0, 0, 0, 0.6);
-        border: 0px solid #b4befe;
+        border: none;
         border-radius: 8px;
       }
 
       #workspaces button {
         padding: 2px;
-        color: #6e738d;
+        color: #${colors.muted};
         margin-right: 5px;
       }
 
       #workspaces button.active {
-        color: #dfdfdf;
+        color: #${colors.fg};
         border-radius: 3px 3px 3px 3px;
       }
 
       #workspaces button.focused {
-        color: #d8dee9;
+        color: #${colors.fg};
       }
 
       #workspaces button.urgent {
-        color: #ed8796;
+        color: #${colors.red};
         border-radius: 8px;
       }
 
       #workspaces button:hover {
-        color: #dfdfdf;
+        color: #${colors.fg};
         border-radius: 3px;
       }
 
@@ -281,13 +284,13 @@
       #idle_inhibitor,
       #power-profiles-daemon,
       #custom-dark-switch {
-        color: #dfdfdf;
+        color: #${colors.fg};
         padding: 0px 10px;
         border-radius: 8px;
       }
 
       #temperature.critical {
-        background-color: #ff0000;
+        background-color: #${colors.alert};
       }
 
       @keyframes blink {
@@ -297,11 +300,11 @@
       }
 
       #taskbar button.active {
-        background-color: #7f849c;
+        background-color: #${colors.muted};
       }
 
       #battery.critical:not(.charging) {
-        color: #f53c3c;
+        color: #${colors.alert};
         animation-name: blink;
         animation-duration: 0.5s;
         animation-timing-function: linear;
@@ -310,7 +313,7 @@
       }
 
       #privacy {
-        color: #f5a97f;
+        color: #${colors.orange};
       }
     '';
   };
